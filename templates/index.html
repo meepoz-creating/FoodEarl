@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}FoodHub - Delicious Food Delivered{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% include 'sections/hero.html' %}
+</div>
+
+<div class="container">
+    {% include 'sections/about.html' %}
+</div>
+
+{% include 'sections/menu.html' %}
+{% include 'sections/gallery.html' %}
+{% include 'sections/reviews.html' %}
+{% include 'sections/order.html' %}
+{% include 'sections/team.html' %}
+{% endblock %}

@@ -1,0 +1,48 @@
+<section id="order" class="order">
+    <div class="container">
+        <div class="order__container">
+            <div class="order__image">
+                <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&h=400&fit=crop" alt="Order now">
+            </div>
+            <div class="order__form">
+                <h2>Place Your Order</h2>
+                <form id="orderForm">
+                    <div class="form__grid">
+                        <label>
+                            Name <span style="color: #ef4444;">*</span>
+                            <input type="text" name="name" required>
+                        </label>
+                        <label>
+                            Email <span style="color: #ef4444;">*</span>
+                            <input type="email" name="email" required>
+                        </label>
+                        <label>
+                            Phone <span style="color: #ef4444;">*</span>
+                            <input type="tel" name="phone" required>
+                        </label>
+                        <label>
+                            Item <span style="color: #ef4444;">*</span>
+                            <select name="item" required>
+                                <option value="">Select an item</option>
+                                <option value="Burger">Classic Burger - $12.99</option>
+                                <option value="Pizza">Margherita Pizza - $14.99</option>
+                                <option value="Sushi">Sushi Platter - $18.99</option>
+                                <option value="Salad">Caesar Salad - $10.99</option>
+                            </select>
+                        </label>
+                        <label>
+                            Quantity <span style="color: #ef4444;">*</span>
+                            <input type="number" name="qty" min="1" value="1" required>
+                        </label>
+                    </div>
+                    <label class="wide">
+                        Delivery Address <span style="color: #ef4444;">*</span>
+                        <input type="text" name="address" required>
+                    </label>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Place Order</button>
+                    <p class="form__note" id="orderNote" hidden></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
