@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Order Receipt - FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; margin: 2rem auto; padding: 0 1rem;">
+    <div class="receipt">
+        <div class="receipt__header">
+            <h1>🍕 FoodHub</h1>
+            <p class="receipt__subtitle">Order Confirmation</p>
+        </div>
+
+        {% if order %}
+        <div class="receipt__body">
+            <div class="receipt__section">
+                <div class="receipt__row">
+                    <span class="receipt__label">Order Number:</span>
+                    <span class="receipt__value receipt__order-id">#{{ order.id }}</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="receipt__label">Order Date:</span>
+                    <span class="receipt__value">{% if 'T' in order.createdAt %}{{ order.createdAt.split('T')[0] }} {{ order.createdAt.split('T')[1][:8] }}{% else %}{{ order.createdAt[:10] }} {{ order.createdAt[11:19] }}{% endif %}</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="receipt__label">Status:</span>
+                    <span class="receipt__value receipt__status receipt__status--{{ order.status }}">{{ order.status|title }}</span>
+                </div>
+            </div>
+
+            <div class="receipt__divider"></div>
+
+            <div class="receipt__section">
+                <h2 class="receipt__section-title">Customer Information</h2>
+                <div class="receipt__row">
+                    <span class="receipt__label">Name:</span>
+                    <span class="receipt__value">{{ order.name }}</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="receipt__label">Email:</span>
+                    <span class="receipt__value">{{ order.email }}</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="receipt__label">Phone:</span>
+                    <span class="receipt__value">{{ order.phone }}</span>
+                </div>
+                <div class="receipt__row">
+                    <span class="receipt__label">Delivery Address:</span>
+                    <span class="receipt__value">{{ order.address }}</span>
+                </div>
+            </div>
+
+            <div class="receipt__divider"></div>
+
+            <div class="receipt__section">
+                <h2 class="receipt__section-title">Order Details</h2>
+                <div class="receipt__items">
+                    <div class="receipt__item">
+                        <div class="receipt__item-info">
+                            <span class="receipt__item-name">{{ order.item }}</span>
+                            <span class="receipt__item-qty">Qty: {{ order.qty }}</span>
+                        </div>
+                        <span class="receipt__item-price">${{ "%.2f"|format(order.price|default(0)) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receipt__divider"></div>
+
+            <div class="receipt__section">
+                <div class="receipt__row receipt__row--total">
+                    <span class="receipt__label">Total:</span>
+                    <span class="receipt__value receipt__total">${{ "%.2f"|format((order.price|default(0)) * order.qty) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="receipt__footer">
+            <p class="receipt__message">Thank you for your order! We'll prepare your food and deliver it to you soon.</p>
+            <div class="receipt__actions">
+                <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+                <a href="{{ url_for('orders_page') }}" class="btn btn--ghost">View All Orders</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="receipt__error">
+            <p>Order not found. Please check your order number.</p>
+            <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

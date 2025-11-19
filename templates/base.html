@@ -18,6 +18,28 @@
     
     {% include 'partials/footer.html' %}
     
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div id="cartOverlay" class="cart-modal__overlay"></div>
+        <div class="cart-modal__content">
+            <div class="cart-modal__header">
+                <h2>Shopping Cart</h2>
+                <button class="cart-modal__close" onclick="document.getElementById('cartModal').classList.remove('show'); document.body.style.overflow = '';">×</button>
+            </div>
+            <div class="cart-modal__body">
+                <p id="cartEmpty" class="cart-empty">Your cart is empty</p>
+                <ul id="cartItemsList" class="cart-items"></ul>
+            </div>
+            <div class="cart-modal__footer">
+                <div id="cartTotal" class="cart-total">Total: $0.00</div>
+                <div class="cart-modal__actions">
+                    <button id="clearCartBtn" class="btn btn--ghost" onclick="clearCart()">Clear Cart</button>
+                    <button id="useCartItemsBtn" class="btn" onclick="useCartItems()">Proceed to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
