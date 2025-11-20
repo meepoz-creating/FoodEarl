@@ -7,9 +7,18 @@
             <li><a href="#about" class="nav__link">About</a></li>
             <li><a href="#menu" class="nav__link">Menu</a></li>
             <li><a href="#order" class="nav__link">Order</a></li>
+            <li><a href="{{ url_for('orders_page') }}" class="nav__link">Orders</a></li>
             <li><a href="#team" class="nav__link">Team</a></li>
         </ul>
         <div class="nav__actions">
+            <div class="auth-links" id="authLinks">
+                <a href="{{ url_for('login_page') }}" class="btn btn--ghost" id="loginLink" style="display: none;">Login</a>
+                <a href="{{ url_for('signup_page') }}" class="btn" id="signupLink" style="display: none;">Sign Up</a>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span class="username" id="usernameDisplay"></span>
+                    <button class="btn btn--ghost logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
             <button class="icon-btn cart" id="cartBtn">
                 🛒
                 <span class="cart__count" id="cartCount">0</span>

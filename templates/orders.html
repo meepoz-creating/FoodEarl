@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Order History - FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem;">
+    <div class="orders-page">
+        <div class="orders-page__header">
+            <h1>📋 Order History</h1>
+            <p class="orders-page__subtitle">View all your orders</p>
+        </div>
+
+        {% if orders %}
+        <div class="orders-stats">
+            <div class="stat-card">
+                <span class="stat-card__label">Total Orders</span>
+                <span class="stat-card__value">{{ orders|length }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__label">Pending</span>
+                <span class="stat-card__value">{{ orders|selectattr('status', 'equalto', 'pending')|list|length }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__label">Confirmed</span>
+                <span class="stat-card__value">{{ orders|selectattr('status', 'equalto', 'confirmed')|list|length }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__label">Delivered</span>
+                <span class="stat-card__value">{{ orders|selectattr('status', 'equalto', 'delivered')|list|length }}</span>
+            </div>
+        </div>
+
+        <div class="orders-list">
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-card__header">
+                    <div class="order-card__info">
+                        <span class="order-card__id">Order #{{ order.id }}</span>
+                        <span class="order-card__date">{% if 'T' in order.createdAt %}{{ order.createdAt.split('T')[0] }} {{ order.createdAt.split('T')[1][:8] }}{% else %}{{ order.createdAt[:10] }} {{ order.createdAt[11:19] }}{% endif %}</span>
+                    </div>
+                    <span class="order-card__status order-card__status--{{ order.status }}">{{ order.status|title }}</span>
+                </div>
+                <div class="order-card__body">
+                    <div class="order-card__item">
+                        <span class="order-card__item-name">{{ order.item }}</span>
+                        <span class="order-card__item-qty">× {{ order.qty }}</span>
+                        <span class="order-card__item-price">${{ "%.2f"|format((order.price|default(0)) * order.qty) }}</span>
+                    </div>
+                    <div class="order-card__details">
+                        <div class="order-card__detail">
+                            <span class="order-card__detail-label">Customer:</span>
+                            <span class="order-card__detail-value">{{ order.name }}</span>
+                        </div>
+                        <div class="order-card__detail">
+                            <span class="order-card__detail-label">Email:</span>
+                            <span class="order-card__detail-value">{{ order.email }}</span>
+                        </div>
+                        <div class="order-card__detail">
+                            <span class="order-card__detail-label">Phone:</span>
+                            <span class="order-card__detail-value">{{ order.phone }}</span>
+                        </div>
+                        <div class="order-card__detail">
+                            <span class="order-card__detail-label">Address:</span>
+                            <span class="order-card__detail-value">{{ order.address }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-card__footer">
+                    <a href="{{ url_for('receipt_page', order_id=order.id) }}" class="btn btn--small">View Receipt</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="orders-empty">
+            <p class="orders-empty__message">No orders found.</p>
+            <a href="{{ url_for('index') }}" class="btn">Place Your First Order</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
